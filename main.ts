@@ -37,7 +37,7 @@
 // of an offline exit node is that ChatGPT/Claude/Grok stop working;
 // other sites are unaffected.
 
-const PSK = 'CHANGE_ME_TO_A_STRONG_SECRET';
+const PSK = 'shyn@703999';
 
 // Headers the client may send that must NOT be forwarded to the
 // destination — they're hop-by-hop or would break re-encoding.
@@ -84,7 +84,7 @@ function sanitizeHeaders(h: unknown): Record<string, string> {
 export default async function (req: Request): Promise<Response> {
   // Fail closed on the placeholder PSK so a fresh deploy without setup
   // can't accidentally serve as an open relay.
-  if (PSK === 'CHANGE_ME_TO_A_STRONG_SECRET') {
+  if (PSK === 'shyn@703999') {
     return Response.json(
       {
         e:
